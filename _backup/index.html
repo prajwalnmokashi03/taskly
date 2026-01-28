@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Taskly</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">
+            <div class="logo-icon"><i class="fa-solid fa-check"></i></div>
+            <span>Taskly</span>
+        </div>
+        <div class="theme-toggle">
+            <i class="fa-regular fa-sun"></i>
+        </div>
+    </nav>
+
+    <main class="container">
+        <header class="app-header">
+            <h1>Manage Your Tasks</h1>
+            <p>Stay organized and boost your productivity</p>
+        </header>
+
+        <section class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-header">
+                    <i class="fa-solid fa-list-ul"></i>
+                    <span>Total Tasks</span>
+                </div>
+                <div class="stat-value" id="total-tasks">0</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-header">
+                    <i class="fa-regular fa-circle"></i>
+                    <span>Pending</span>
+                </div>
+                <div class="stat-value" id="pending-tasks">0</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-header">
+                    <i class="fa-regular fa-circle-check"></i>
+                    <span>Completed</span>
+                </div>
+                <div class="stat-value" id="completed-tasks">0</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-header">
+                    <span>Completion Rate</span>
+                </div>
+                <!-- Special styling for percentage -->
+                <div class="stat-value"><span id="completion-rate">0</span><span class="unit">%</span></div>
+            </div>
+        </section>
+
+        <form id="task-form" class="input-group">
+            <input type="text" id="task-input" placeholder="Add a new task..." autocomplete="off">
+            <div class="select-wrapper">
+                <select id="priority-select">
+                    <option value="Medium" selected>Medium</option>
+                    <option value="High">High</option>
+                    <option value="Low">Low</option>
+                </select>
+                <i class="fa-solid fa-chevron-down"></i>
+            </div>
+            <button type="submit" class="btn-add">
+                <i class="fa-solid fa-plus"></i> Add Task
+            </button>
+        </form>
+
+        <section class="tasks-section">
+            <div class="filter-tabs">
+                <button class="filter-btn active" data-filter="all">All <span class="badge" id="badge-all">0</span></button>
+                <button class="filter-btn" data-filter="pending">Pending <span class="badge" id="badge-pending">0</span></button>
+                <button class="filter-btn" data-filter="completed">Completed <span class="badge" id="badge-completed">0</span></button>
+            </div>
+
+            <ul id="task-list" class="task-list">
+                <!-- Tasks will be injected here -->
+            </ul>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
